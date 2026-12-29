@@ -6,7 +6,7 @@
  * "A program that cannot be made to fail has not been shown to be measuring
  * anything."
  *
- * This module defines the five corruption modes, runs the full check suite
+ * This module defines the thirteen corruption modes, runs the full check suite
  * under each, and reports which checks produced output differing from the
  * uncorrupted run.  A corruption that changes NOTHING is reported prominently,
  * per §6: "it means the affected check is not sensitive to the premise it was
@@ -335,19 +335,19 @@ export function buildCheckSensitivity(
  */
 const INERT_EXPLANATIONS: Record<string, string> = {
   'check-10':
-    'Edit-vector reachable subspaces are invariant under all 13 current ' +
-    'corruptions.  Corruptions C1–C8 target the relation derivation rules ' +
-    '(τc/τt/τw) and the recoding/profile-coordinate parameters; these do not ' +
-    'alter which F₂³ subspaces are reachable.  Corruptions C9–C13 target ' +
-    'effectiveBases() and the Fano frame/diagonal — neither of which is read ' +
-    'by check-10.  To move this check: add a corruption that directly alters ' +
-    'a base chemical property in the BASES constant (e.g. swap A\'s ring class ' +
-    'from purine to pyrimidine, or change an H-bond count assignment).',
+    'This check builds admissible edit-vector sets from allCodons() and ' +
+    'isAdmissibleEV().  Editability reads wcFace, not ringClass or hBonds.  ' +
+    'None of the 13 configuration corruptions changes the BASES values or ' +
+    'the admissibility predicate used here.  Additional mutation coverage ' +
+    'must exercise that editability path or its codon/edit-vector inputs; ' +
+    'changing ring class or H-bond counts alone has no effect.',
   'check-11':
-    'Ambient symmetry (the GL(3,F₂) family preserving the reachable sets) is ' +
-    'a function of the reachable-set family produced by check-10.  Since ' +
-    'check-10 is inert, check-11 is inert for the same reason.  The same ' +
-    'BASES-level corruption that would move check-10 would also move check-11.',
+    'This check independently constructs the reachable-set family and ' +
+    'enumerates the GL(3,F₂) maps preserving it; it does not read check-10\'s ' +
+    'output.  It shares the unmutated editability path described above.  ' +
+    'Targeted coverage must exercise reachable-set construction or the ' +
+    'symmetry calculation.  A change in check-10\'s counts need not change ' +
+    'the family or check-11\'s output.',
   'check-12':
     'The charge-law check reads the external codon table and amino acid charge ' +
     'assignments.  None of the 13 current corruptions targets the codon table ' +

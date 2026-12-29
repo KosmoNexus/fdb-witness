@@ -72,20 +72,28 @@ the full enumeration record to stdout.
 ## Mutation harness
 
 The harness applies 13 targeted corruptions one at a time and diffs each
-corrupted run against the uncorrupted baseline.  A corruption that produces
-**no diff** indicates a defective test — the check is not sensitive to that input.
+corrupted run against the uncorrupted baseline. The sensitivity matrix records
+which checks each corruption reaches. A check with **no diff** under this suite
+needs a dependency-specific coverage assessment; this alone does not show that
+the check is defective.
+
+Checks 10 and 11 construct admissible edit-vector sets using `wcFace`. They do
+not read `ringClass` or `hBonds`, and the current configuration corruptions do
+not change their editability inputs. Check 11 reconstructs its own reachable
+family; a changed count in Check 10 does not necessarily change that family or
+Check 11's symmetry result.
 
 | Label | What is corrupted |
 |---|---|
 | corruption-1-relation-altered | One τc image |
-| corruption-2-transition-swaps-ring-class | Ring-class assignment of one base |
+| corruption-2-transition-swaps-ring-class | Transition rule changed to pair opposite ring classes with the same WC-face |
 | corruption-3-recoding-adenosine-only | Recoding restricted to A codons |
 | corruption-4-position-excluded | One codon position excluded from profiles |
 | corruption-5-excluded-origin | Origin base overridden |
 | corruption-6-tc-image-altered | τc(G) → A (non-involutive) |
 | corruption-7-tt-image-altered | τt(A) → C (non-involutive) |
 | corruption-8-tw-image-altered | τw(G) → A (non-involutive) |
-| corruption-9-chemical-profile-bit | G's wcFace property flipped |
+| corruption-9-chemical-profile-bit | G's wcFace property flipped in the Fano-specific effective-base copy |
 | corruption-10-frame-member-altered | Frame member 111 → 110 |
 | corruption-11-distinguished-point-altered | Distinguished point s: 111 → 110 |
 | corruption-12-coord-subspace-altered | Coordinate subspace {000,100} → {000,110} |
@@ -114,6 +122,12 @@ The following files were generated from a clean run at commit `a18ab9bd0f4f`
 | `frozen-baseline.json` | Deterministic JSON report (all fields; 13-corruption mutation array) |
 | `frozen-mutation-report.txt` | Full mutation-harness output for all 13 corruptions |
 | `WITNESS_MANIFEST.json` | Versioned numerical regression manifest |
+
+The explanations for inert Checks 10 and 11 in `frozen-mutation-report.txt`
+were corrected on 28 December 2026 to match the actual dependencies. This is a
+report-text correction only: the archived numerical results, mutation matrix,
+run timestamp, and private-history source hash are retained. Those historical
+headers do not identify a new run of the public source.
 
 To reproduce any frozen artifact:
 
