@@ -19,10 +19,12 @@ An independent TypeScript witness program for the finite combinatorial claims of
 ## Purpose
 
 This program is a second witness alongside the Lean 4 proof assistant.
-It independently checks every finite combinatorial claim in the manuscript by enumeration
-and direct computation — no hardcoded expected values, no verdict booleans,
-no summary judgments.  Output is counts, sets, and tables only.
-Comparison against manuscript claims is performed by a human, by eye.
+Its scientific computations enumerate the canonical A/C/G/U structure, editing
+profiles and finite symmetry claims listed below. The added regression layer
+checks corrected origin-relative laws and boundary counts against explicit
+fixtures; those fixtures are not inputs to the scientific computations.
+There is no distinct physical inosine state or physical-edit/readout bridge in
+this implementation, and it does not perform kinetic or experimental tests.
 
 ---
 
@@ -40,7 +42,7 @@ the full enumeration record to stdout.
 | Command | Purpose |
 |---|---|
 | `pnpm --filter @workspace/scripts run fdb-witness` | Uncorrupted baseline (human-readable) |
-| `pnpm --filter @workspace/scripts run fdb-witness:json` | Deterministic JSON report |
+| `pnpm --filter @workspace/scripts run fdb-witness:json` | JSON results with run timestamp and Git provenance |
 | `pnpm --filter @workspace/scripts run fdb-witness:mutate` | Full mutation-harness report (all 13 corruptions) |
 | `pnpm --filter @workspace/scripts run fdb-witness -- --mutate <label>` | Single corruption |
 | `pnpm --filter @workspace/scripts run fdb-witness:test` | Internal-consistency test suite |
@@ -72,20 +74,37 @@ the full enumeration record to stdout.
 ## Mutation harness
 
 The harness applies 13 targeted corruptions one at a time and diffs each
-corrupted run against the uncorrupted baseline.  A corruption that produces
-**no diff** indicates a defective test — the check is not sensitive to that input.
+corrupted run against the uncorrupted baseline. The sensitivity matrix records
+which checks each corruption reaches. A check with **no diff** under this suite
+needs a dependency-specific coverage assessment; this alone does not show that
+the check is defective.
+
+Checks 10 and 11 construct admissible edit-vector sets using `wcFace`. They do
+not read `ringClass` or `hBonds`, and the current configuration corruptions do
+not change their editability inputs. Check 11 reconstructs its own reachable
+family; a changed count in Check 10 does not necessarily change that family or
+Check 11's symmetry result.
+
+Check 12 is omitted from mutation execution. Its empty list and legacy `inert`
+field mean that no mutation comparisons were recorded, not that invariance was
+tested. A targeted charge-law control must execute Check 12.
+
+The legacy identifier `corruption-5-excluded-origin` is retained for compatible
+reports. This control restricts output to origin A, which is allowed in the
+corrected all-origin model with join polarity. Its output differences do not
+establish inadmissibility.
 
 | Label | What is corrupted |
 |---|---|
 | corruption-1-relation-altered | One τc image |
-| corruption-2-transition-swaps-ring-class | Ring-class assignment of one base |
+| corruption-2-transition-swaps-ring-class | Transition rule changed to pair opposite ring classes with the same WC-face |
 | corruption-3-recoding-adenosine-only | Recoding restricted to A codons |
 | corruption-4-position-excluded | One codon position excluded from profiles |
-| corruption-5-excluded-origin | Origin base overridden |
+| corruption-5-excluded-origin | Origin A selection control (legacy identifier; A is allowed) |
 | corruption-6-tc-image-altered | τc(G) → A (non-involutive) |
 | corruption-7-tt-image-altered | τt(A) → C (non-involutive) |
 | corruption-8-tw-image-altered | τw(G) → A (non-involutive) |
-| corruption-9-chemical-profile-bit | G's wcFace property flipped |
+| corruption-9-chemical-profile-bit | G's wcFace property flipped in the Fano-specific effective-base copy |
 | corruption-10-frame-member-altered | Frame member 111 → 110 |
 | corruption-11-distinguished-point-altered | Distinguished point s: 111 → 110 |
 | corruption-12-coord-subspace-altered | Coordinate subspace {000,100} → {000,110} |
@@ -114,6 +133,16 @@ The following files were generated from a clean run at commit `a18ab9bd0f4f`
 | `frozen-baseline.json` | Deterministic JSON report (all fields; 13-corruption mutation array) |
 | `frozen-mutation-report.txt` | Full mutation-harness output for all 13 corruptions |
 | `WITNESS_MANIFEST.json` | Versioned numerical regression manifest |
+
+The explanations for Checks 10–12 and the legacy origin-A control were corrected
+on 28 December 2026 to match the actual dependencies and corrected origin scope.
+The matching description strings in the archived text/JSON were updated too.
+These are report-text corrections only: the archived numerical results,
+mutation matrix, run timestamps and private-history source hashes are retained.
+Those historical headers do not identify a new run of the public source.
+
+`WITNESS_MANIFEST.json` is a separate versioned record. The test suite uses an
+inline `MANIFEST` fixture in `test.ts`; it does not load the JSON file.
 
 To reproduce any frozen artifact:
 
@@ -165,4 +194,5 @@ is identical.
 4. Codon table loaded only inside Check 12, after Checks 1–11 complete.
 5. All output is deterministic and sorted.
 6. Every `switch`/`if` over a union type has an exhaustive `never` guard.
-7. Mutation harness must exercise every check; a zero-diff is a defect signal.
+7. Mutation coverage is assessed per dependency; an unchanged output alone is
+   not a defect verdict, and Check 12 is currently untested by the harness.
