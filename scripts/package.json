@@ -1,0 +1,22 @@
+{
+  "name": "@workspace/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hello": "tsx ./src/hello.ts",
+    "fdb-witness": "tsx ./src/fdb-witness/index.ts",
+    "fdb-witness:mutate": "tsx ./src/fdb-witness/index.ts --mutate",
+    "fdb-witness:json": "tsx ./src/fdb-witness/index.ts --json",
+    "fdb-witness:test": "tsx ./src/fdb-witness/test.ts",
+    "fdb-witness:test:regression": "tsx --test ./src/fdb-witness/regression/regression.test.ts",
+    "fdb-witness:test:all": "pnpm run fdb-witness:test && pnpm run fdb-witness:test:regression",
+    "fdb-witness:report:regression": "tsx ./src/fdb-witness/regression/report.ts",
+    "fdb-witness:archive": "tsx ./src/fdb-witness/index.ts > ./src/fdb-witness/frozen-baseline.txt && tsx ./src/fdb-witness/index.ts --json > ./src/fdb-witness/frozen-baseline.json && tsx ./src/fdb-witness/index.ts --mutate > ./src/fdb-witness/frozen-mutation-report.txt && echo 'Archive artifacts regenerated.'",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:"
+  }
+}

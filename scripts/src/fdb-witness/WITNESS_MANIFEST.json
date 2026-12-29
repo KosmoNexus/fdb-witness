@@ -1,0 +1,53 @@
+{
+  "_comment": "Versioned regression manifest for fdb-witness. Values generated from a clean run at the commit below. Update this file (with a comment explaining why) when the computation intentionally changes its output.",
+  "generatedAt": "2026-08-06T18:30:00.000Z",
+  "gitCommitHash": "a138f4223c30f1b878f577d2dc11e0b6f9fc5558",
+  "_previousArchivalHash": "a18ab9bd0f4ffa16c87ce8ad6ac9c7cb0ee84601",
+  "programVersion": "1.0.0",
+  "fdbLeanRead": false,
+
+  "alphabet": {
+    "cardinality": 4,
+    "functionCount": 256,
+    "involutionCount": 10,
+    "fixedPointFreeInvolutionCount": 3,
+    "fixedPointFreeInvolutions": [
+      { "A": "C", "C": "A", "G": "U", "U": "G" },
+      { "A": "G", "C": "U", "G": "A", "U": "C" },
+      { "A": "U", "C": "G", "G": "C", "U": "A" }
+    ],
+    "matchesNamedRelations": true,
+    "hasFourthFixedPointFreeInvolution": false
+  },
+
+  "fano": {
+    "booleanMatrixCount": 512,
+    "invertibleMatrixCount": 168,
+    "frame": ["100", "010", "001", "111"],
+    "distinguishedPoint": "111",
+    "frameStabilizerCount": 24,
+    "framePointStabilizerCount": 6,
+    "reachabilityPreservingCount": 6,
+    "pointStabilizerEqualsReachabilityPreserving": true,
+    "chain": {
+      "preservingGL": 6,
+      "frameStabilizer": 24,
+      "GL": 168
+    },
+    "frameDiagonal": {
+      "vectors": { "d12": "110", "d13": "101", "d23": "011" },
+      "set": ["000", "011", "101", "110"],
+      "sum": "000",
+      "cardinality": 4,
+      "isSubspace": true,
+      "isLine": true,
+      "isCoordinateSubspace": false,
+      "isReachable": false,
+      "isMissedLine": true
+    }
+  },
+
+  "mutationCorruptions": 13,
+
+  "_howToApply": "Run `pnpm --filter @workspace/scripts run fdb-witness:test` — the test suite reads this manifest via the MANIFEST constant and fails if computed values diverge. To intentionally update: re-run the witness, update the values here, add a comment with the date and reason, and commit."
+}

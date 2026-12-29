@@ -1,0 +1,612 @@
+
+────────────────────────────────────────────────────────────────────────
+fdb-witness — independent enumeration of FDB finite claims
+────────────────────────────────────────────────────────────────────────
+
+program-version   : 1.0.0
+git-commit        : a138f4223c30
+run-timestamp     : 2026-08-06T18:28:28.161Z
+FDBLean-read      : NO — this run qualifies as a witness under WITNESS_SPEC §2
+external-tables   : none loaded in this run
+
+────────────────────────────────────────────────────────────────────────
+Check 1 — Alphabet
+────────────────────────────────────────────────────────────────────────
+
+alphabet-cardinality : 4
+
+  ── Relation τc
+
+    is-involution   : true
+    fixed-points    : 0
+    graph           : A→U  C→G  G→C  U→A
+
+  ── Relation τt
+
+    is-involution   : true
+    fixed-points    : 0
+    graph           : A→G  C→U  G→A  U→C
+
+  ── Relation τw
+
+    is-involution   : true
+    fixed-points    : 0
+    graph           : A→C  C→A  G→U  U→G
+
+────────────────────────────────────────────────────────────────────────
+Check 2 — Klein structure
+────────────────────────────────────────────────────────────────────────
+
+
+  ── 4×4 composition table (row ∘ column)
+
+    id              τc              τt              τw              
+id  id              τc              τt              τw              
+τc  τc              id              τw              τt              
+τt  τt              τw              id              τc              
+τw  τw              τt              τc              id              
+
+  ── Group properties
+
+    order      : 4
+    abelian    : true
+
+  ── Theorem 1 check: τc∘τt vs τw (independently derived)
+
+    τc∘τt graph : A→C  C→A  G→U  U→G
+    τw graph    : A→C  C→A  G→U  U→G
+    maps-agree  : true
+
+────────────────────────────────────────────────────────────────────────
+Check 3 — Torsor
+────────────────────────────────────────────────────────────────────────
+
+
+  ── Transit counts for all 16 ordered pairs
+
+    (A,A) : count=1  witnesses=[id]
+    (A,C) : count=1  witnesses=[τw]
+    (A,G) : count=1  witnesses=[τt]
+    (A,U) : count=1  witnesses=[τc]
+    (C,A) : count=1  witnesses=[τw]
+    (C,C) : count=1  witnesses=[id]
+    (C,G) : count=1  witnesses=[τc]
+    (C,U) : count=1  witnesses=[τt]
+    (G,A) : count=1  witnesses=[τt]
+    (G,C) : count=1  witnesses=[τc]
+    (G,G) : count=1  witnesses=[id]
+    (G,U) : count=1  witnesses=[τw]
+    (U,A) : count=1  witnesses=[τc]
+    (U,C) : count=1  witnesses=[τt]
+    (U,G) : count=1  witnesses=[τw]
+    (U,U) : count=1  witnesses=[id]
+
+  ── Distribution of transit count over 16 pairs
+
+    count=1 : 16 pairs
+
+────────────────────────────────────────────────────────────────────────
+Check 4 — Codon space and profiles
+────────────────────────────────────────────────────────────────────────
+
+codon-space-cardinality : 64
+
+  ── Origin base: A
+
+    πR fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πS fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πM fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+
+  ── Origin base: C
+
+    πR fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πS fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πM fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+
+  ── Origin base: G
+
+    πR fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πS fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πM fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+
+  ── Origin base: U
+
+    πR fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πS fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+    πM fiber sizes:
+      profile=000 : 8 codons
+      profile=001 : 8 codons
+      profile=010 : 8 codons
+      profile=011 : 8 codons
+      profile=100 : 8 codons
+      profile=101 : 8 codons
+      profile=110 : 8 codons
+      profile=111 : 8 codons
+
+────────────────────────────────────────────────────────────────────────
+Check 5 — Transversality
+────────────────────────────────────────────────────────────────────────
+
+
+  ── Origin base: A
+
+    πR ∩ πS — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πR ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πS ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+
+  ── Origin base: C
+
+    πR ∩ πS — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πR ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πS ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+
+  ── Origin base: G
+
+    πR ∩ πS — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πR ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πS ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+
+  ── Origin base: U
+
+    πR ∩ πS — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πR ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+    πS ∩ πM — intersection sizes (all pairs of fibers):
+      full list : [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      distinct values : [1]
+
+────────────────────────────────────────────────────────────────────────
+Check 6 — Split
+────────────────────────────────────────────────────────────────────────
+
+
+  ── Origin base: A
+
+    zero-profile codon count   : 22
+    complement count           : 42
+    zero-profile by distinct bases in codon:
+      distinct-bases=1 : 4 codons
+      distinct-bases=2 : 18 codons
+
+  ── Origin base: C
+
+    zero-profile codon count   : 22
+    complement count           : 42
+    zero-profile by distinct bases in codon:
+      distinct-bases=1 : 4 codons
+      distinct-bases=2 : 18 codons
+
+  ── Origin base: G
+
+    zero-profile codon count   : 22
+    complement count           : 42
+    zero-profile by distinct bases in codon:
+      distinct-bases=1 : 4 codons
+      distinct-bases=2 : 18 codons
+
+  ── Origin base: U
+
+    zero-profile codon count   : 22
+    complement count           : 42
+    zero-profile by distinct bases in codon:
+      distinct-bases=1 : 4 codons
+      distinct-bases=2 : 18 codons
+
+────────────────────────────────────────────────────────────────────────
+Check 7 — Recoding dynamics
+────────────────────────────────────────────────────────────────────────
+
+
+  ── Recoding operator ρ graph (base-level)
+
+    A→G  C→U  G→G  U→U
+
+  ── Fixed codons under coordinatewise ρ
+
+    count : 8
+    codons: GGG GGU GUG GUU UGG UGU UUG UUU
+
+  ── Profile transformation law violations per origin
+  Notation: XOR = exclusive-or form; Meet = πM(x)∧¬E; Join = πM(x)∨E
+  Keto origins (G, U): meet form expected; amino origins (A, C): join form expected
+
+    origin  R-XOR       M-XOR       S-XOR       M-Meet      M-Join      
+    A       0           0           0           152         0           
+    C       0           0           0           152         0           
+    G       0           0           0           0           152         
+    U       0           0           0           0           152         
+
+────────────────────────────────────────────────────────────────────────
+Check 8 — Edit recovery
+────────────────────────────────────────────────────────────────────────
+
+
+  ── Recovery of E from profile XOR (πP(x') ⊕ πP(x))
+  R is invariant so its XOR is always 0⃗ — recovery fails for all non-trivial edits
+
+    πR: attempted=216  recovered=64
+    πM: attempted=216  recovered=216
+    πS: attempted=216  recovered=216
+
+────────────────────────────────────────────────────────────────────────
+Check 9 — Intertwining
+────────────────────────────────────────────────────────────────────────
+
+
+  ── Base-level: ρτc vs τwρ (both channels active)
+
+    attempted : 4
+    agreeing  : 4
+
+  ── Codon-level: coordinatewise ρτc vs τwρ
+
+    attempted : 64
+    agreeing  : 64
+
+  ── Base-level: adenosine channel only
+
+    attempted : 4
+    agreeing  : 2
+
+────────────────────────────────────────────────────────────────────────
+Check 10 — Reachability lattice
+────────────────────────────────────────────────────────────────────────
+
+reachable-sets closed under addition : 64 (of 64 codons)
+distinct reachable sets              : 8
+
+  ── Distribution of reachable-set cardinality over 64 codons
+
+    |R(x)|=1 : 8 codons
+    |R(x)|=2 : 24 codons
+    |R(x)|=4 : 24 codons
+    |R(x)|=8 : 8 codons
+
+  ── Linear subspaces of F₂³ by dimension (ambient space)
+
+    dim=0 : 1 subspaces
+    dim=1 : 7 subspaces
+    dim=2 : 7 subspaces
+    dim=3 : 1 subspaces
+
+  ── Codon count by dimension of reachable set
+
+    dim=0 : 8 codons
+    dim=1 : 24 codons
+    dim=2 : 24 codons
+    dim=3 : 8 codons
+
+  ── Distinct reachable subspaces by dimension (Proposition 11)
+
+    dim=0 : 1 distinct subspaces
+    dim=1 : 3 distinct subspaces
+    dim=2 : 3 distinct subspaces
+    dim=3 : 1 distinct subspaces
+
+  ── Edit-vector coverage of nonzero ambient vectors
+
+    nonzero vectors occurring as an edit vector : 7
+    total nonzero vectors in F₂³             : 7
+
+────────────────────────────────────────────────────────────────────────
+Check 11 — Ambient symmetry
+────────────────────────────────────────────────────────────────────────
+
+total invertible linear maps on F₂³      : 168
+maps preserving family of reachable sets : 6
+
+  ── Explicit list of preserving maps (rows of 3×3 matrix)
+
+    [ 001 | 010 | 100 ]
+    [ 001 | 100 | 010 ]
+    [ 010 | 001 | 100 ]
+    [ 010 | 100 | 001 ]
+    [ 100 | 001 | 010 ]
+    [ 100 | 010 | 001 ]
+
+────────────────────────────────────────────────────────────────────────
+Check 12 — Charge law (codon table loaded here)
+────────────────────────────────────────────────────────────────────────
+
+table-source              : NCBI Standard Genetic Code (Translation Table 1), https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi#SG1
+charge-convention-source  : Lehninger Principles of Biochemistry, 6th ed. (Nelson & Cox 2013), Table 2-1; net charge of free amino acid at physiological pH ~7.4. His analysed at three values: 0, +½, +1.
+charge-convention-summary : Cationic (+1): Arg, Lys; Anionic (-1): Asp, Glu; His: parameterised at 0 / +½ / +1 (see byHisValue); Neutral (0): all others.
+
+  ── Histidine edge counts in substitution graph (adenosine deamination A→G)
+
+    edges with His as source : 2
+    edges with His as target : 0
+
+  ── Charge changes by codon position — His charge = 0
+
+    position 1 (1-indexed):
+      total editable codons : 16
+      negative charge change: 6
+      zero charge change    : 10
+      positive charge change: 0
+    position 2 (1-indexed):
+      total editable codons : 16
+      negative charge change: 0
+      zero charge change    : 8
+      positive charge change: 8
+    position 3 (1-indexed):
+      total editable codons : 16
+      negative charge change: 0
+      zero charge change    : 16
+      positive charge change: 0
+
+  ── Charge changes by codon position — His charge = 0.5
+
+    position 1 (1-indexed):
+      total editable codons : 16
+      negative charge change: 6
+      zero charge change    : 10
+      positive charge change: 0
+    position 2 (1-indexed):
+      total editable codons : 16
+      negative charge change: 0
+      zero charge change    : 8
+      positive charge change: 8
+    position 3 (1-indexed):
+      total editable codons : 16
+      negative charge change: 0
+      zero charge change    : 16
+      positive charge change: 0
+
+  ── Charge changes by codon position — His charge = 1
+
+    position 1 (1-indexed):
+      total editable codons : 16
+      negative charge change: 6
+      zero charge change    : 10
+      positive charge change: 0
+    position 2 (1-indexed):
+      total editable codons : 16
+      negative charge change: 0
+      zero charge change    : 10
+      positive charge change: 6
+    position 3 (1-indexed):
+      total editable codons : 16
+      negative charge change: 0
+      zero charge change    : 16
+      positive charge change: 0
+
+────────────────────────────────────────────────────────────────────────
+Check 13 — Fixed-point-free involutions on B={A,C,G,U}
+────────────────────────────────────────────────────────────────────────
+
+total functions enumerated        : 256
+involutions (f∘f = id)           : 10
+fixed-point-free involutions     : 3
+
+  ── Explicit mapping tables of every fixed-point-free involution
+
+    A→C  C→A  G→U  U→G
+    A→G  C→U  G→A  U→C
+    A→U  C→G  G→C  U→A
+
+  ── Current mapping tables of named relations (possibly mutated)
+
+    τc: A→U  C→G  G→C  U→A
+    τt: A→G  C→U  G→A  U→C
+    τw: A→C  C→A  G→U  U→G
+
+  ── Set-equality check: {fpf involutions} = {τc, τt, τw}
+
+    full-table match              : true
+    fourth fpf involution exists  : false
+
+────────────────────────────────────────────────────────────────────────
+Check 14 — Selected projective frame and reachability chain
+────────────────────────────────────────────────────────────────────────
+
+total 3×3 Boolean matrices       : 512
+invertible (|GL(3,F₂)|)          : 168
+selected frame F                 : {100, 010, 001, 111}
+distinguished point s            : 111
+
+  ── Frame stabilizer (setwise)
+
+    cardinality                  : 24
+    matrices (rows of 3×3):
+      [ 001 | 010 | 100 ]
+      [ 001 | 011 | 101 ]
+      [ 001 | 100 | 010 ]
+      [ 001 | 101 | 011 ]
+      [ 010 | 001 | 100 ]
+      [ 010 | 011 | 110 ]
+      [ 010 | 100 | 001 ]
+      [ 010 | 110 | 011 ]
+      [ 011 | 001 | 101 ]
+      [ 011 | 010 | 110 ]
+      [ 011 | 101 | 001 ]
+      [ 011 | 110 | 010 ]
+      [ 100 | 001 | 010 ]
+      [ 100 | 010 | 001 ]
+      [ 100 | 101 | 110 ]
+      [ 100 | 110 | 101 ]
+      [ 101 | 001 | 011 ]
+      [ 101 | 011 | 001 ]
+      [ 101 | 100 | 110 ]
+      [ 101 | 110 | 100 ]
+      [ 110 | 010 | 011 ]
+      [ 110 | 011 | 010 ]
+      [ 110 | 100 | 101 ]
+      [ 110 | 101 | 100 ]
+
+  ── Point-stabilizer (fixing s)
+
+    cardinality                  : 6
+    matrices (rows of 3×3):
+      [ 001 | 010 | 100 ]
+      [ 001 | 100 | 010 ]
+      [ 010 | 001 | 100 ]
+      [ 010 | 100 | 001 ]
+      [ 100 | 001 | 010 ]
+      [ 100 | 010 | 001 ]
+
+  ── Reachability-preserving set (independent construction)
+
+    cardinality                  : 6
+    matrices (rows of 3×3):
+      [ 001 | 010 | 100 ]
+      [ 001 | 100 | 010 ]
+      [ 010 | 001 | 100 ]
+      [ 010 | 100 | 001 ]
+      [ 100 | 001 | 010 ]
+      [ 100 | 010 | 001 ]
+
+  ── Set-inclusion chain: preservingGL ⊆ frameStabilizer ⊆ GL(3,2)
+
+    |preservingGL|               : 6
+    |frameStabilizer|            : 24
+    |GL(3,2)|                    : 168
+    preservingGL ⊆ frameStab     : true
+    pointStab = preservingGL     : true
+
+────────────────────────────────────────────────────────────────────────
+Check 15 — Frame diagonal
+────────────────────────────────────────────────────────────────────────
+
+diagonal vectors  : d₁₂=110  d₁₃=101  d₂₃=011
+D = {000, 011, 101, 110}
+
+  ── Algebraic properties of D
+
+    d₁₂ + d₁₃ + d₂₃             : 000
+    sum = 000                    : true
+    |D|                          : 4
+    closed under XOR             : true
+    is linear subspace           : true
+
+  ── Projective classification
+
+    is a projective line (2-dim subspace) : true
+    is a coordinate subspace             : false
+    occurs in edit-reachable family      : false
+    is a missed line                     : true
+
+  ── All 7 projective lines of PG(2,2) (= 2-dim subspaces of F₂³)
+
+    {000, 001, 010, 011}
+    {000, 001, 100, 101}
+    {000, 010, 100, 110}
+    {000, 011, 101, 110}
+    {000, 011, 100, 111}
+    {000, 010, 101, 111}
+    {000, 001, 110, 111}
+
+────────────────────────────────────────────────────────────────────────
+End of fdb-witness uncorrupted run
+────────────────────────────────────────────────────────────────────────
+All checks completed.  Output above is the enumeration record.
+Comparison against the manuscript is done by a human, by eye.

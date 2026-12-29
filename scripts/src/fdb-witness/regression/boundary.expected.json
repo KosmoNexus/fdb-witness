@@ -1,0 +1,14 @@
+{
+  "definition": "Enter = outside to inside the union R=000 or S=000 or M=000; stay includes both unchanged membership classes.",
+  "byOrigin": {
+    "A": { "inside": 22, "outside": 42, "edges": 48, "enter": 0, "leave": 18, "stay": 30 },
+    "C": { "inside": 22, "outside": 42, "edges": 48, "enter": 9, "leave": 9, "stay": 30 },
+    "G": { "inside": 22, "outside": 42, "edges": 48, "enter": 18, "leave": 0, "stay": 30 },
+    "U": { "inside": 22, "outside": 42, "edges": 48, "enter": 9, "leave": 9, "stay": 30 }
+  },
+  "gEnteringByPosition": [
+    ["ACC->GCC", "ACG->GCG", "AGC->GGC", "AGU->GGU", "AUG->GUG", "AUU->GUU"],
+    ["CAC->CGC", "CAG->CGG", "GAC->GGC", "GAU->GGU", "UAG->UGG", "UAU->UGU"],
+    ["CCA->CCG", "CGA->CGG", "GCA->GCG", "GUA->GUG", "UGA->UGG", "UUA->UUG"]
+  ]
+}

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FDB Witness"
+description = "Interactive GUI for the fdb-witness independent enumeration program. Runs all 12 checks from the Formal Deductive Biology manuscript in the browser, displays structured results for each check, and lets the user explore all 5 mutation corruptions side-by-side against the baseline."
+version = "1.0.0"
+id = "artifacts/fdb-witness-gui"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24484
+
+[services.development]
+run = "pnpm --filter @workspace/fdb-witness-gui run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fdb-witness-gui", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fdb-witness-gui/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24484"
+BASE_PATH = "/"
