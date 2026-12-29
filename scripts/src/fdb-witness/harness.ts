@@ -103,15 +103,17 @@ export const CORRUPTION_4: Corruption = {
 };
 
 /**
- * Corruption 5 — origin base set to a value the manuscript excludes.
- * The manuscript (Corollary 7) shows that only G and U are admissible origins
- * under the recoding dynamics.  We force origin = A (excluded).
+ * Control 5 — restrict the reported origins to A.
+ * A is allowed in the corrected all-origin model, with join polarity.
+ * The legacy identifier is retained for compatibility; output differences
+ * under this selection do not establish that A is inadmissible.
  */
 export const CORRUPTION_5: Corruption = {
   label: 'corruption-5-excluded-origin',
   description:
-    'Origin base forced to A, which Corollary 7 excludes as an admissible ' +
-    'origin under the recoding dynamics.',
+    'Origin restricted to A as an origin-selection control.  A is allowed ' +
+    'in the corrected model, with join polarity; changes in selected ' +
+    'output do not establish inadmissibility.',
   config: {
     relations: {},
     recoding: {},
@@ -349,10 +351,11 @@ const INERT_EXPLANATIONS: Record<string, string> = {
     'symmetry calculation.  A change in check-10\'s counts need not change ' +
     'the family or check-11\'s output.',
   'check-12':
-    'The charge-law check reads the external codon table and amino acid charge ' +
-    'assignments.  None of the 13 current corruptions targets the codon table ' +
-    'or the charge data.  To move this check: add a corruption that alters a ' +
-    'codon→amino-acid mapping or a charge sign assignment in the table source.',
+    'Check 12 is omitted from mutation runs.  Its empty corruption list and ' +
+    'legacy inert field mean that no mutation comparisons were recorded, ' +
+    'not that invariance was tested.  Targeted coverage must execute ' +
+    'Check 12 with altered codon-to-amino-acid mappings or charge ' +
+    'assignments and compare the resulting charge-law output.',
 };
 
 const NOTE_C9 =
@@ -375,7 +378,7 @@ export function formatCheckSensitivityReport(
   lines.push('CHECK SENSITIVITY MATRIX  (transpose of the per-corruption diff table)');
   lines.push(
     'For each check: which of the 13 corruptions moved its output.\n' +
-    'Empty list = inert under all current corruptions.\n'
+    'Empty list = no recorded output changes; see coverage notes below.\n'
   );
 
   const inertChecks: string[] = [];

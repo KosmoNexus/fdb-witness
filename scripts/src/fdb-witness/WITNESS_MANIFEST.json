@@ -49,5 +49,5 @@
 
   "mutationCorruptions": 13,
 
-  "_howToApply": "Run `pnpm --filter @workspace/scripts run fdb-witness:test` — the test suite reads this manifest via the MANIFEST constant and fails if computed values diverge. To intentionally update: re-run the witness, update the values here, add a comment with the date and reason, and commit."
+  "_howToApply": "Run `pnpm --filter @workspace/scripts run fdb-witness:test` — the test suite compares computed results with its inline MANIFEST fixture in test.ts. This JSON is a separate versioned record and is not loaded by the tests. When expected values intentionally change, re-run the witness, update both records deliberately, document the date and reason, and commit."
 }

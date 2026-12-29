@@ -203,8 +203,8 @@ async function runMutationHarness(targetLabel?: string): Promise<void> {
     process.exit(1);
   }
 
-  // Run uncorrupted baseline (Checks 1–11 + 13–15; Check 12 does not vary with
-  // the corruptions we test).
+  // Run uncorrupted baseline (Checks 1–11 + 13–15). Check 12 is omitted
+  // from mutation execution; this harness does not test its invariance.
   process.stdout.write(
     section('fdb-witness — mutation harness') +
     `git-commit   : ${gitHash}\n` +
@@ -261,9 +261,8 @@ async function runMutationHarness(targetLabel?: string): Promise<void> {
   // findings.
   if (!targetLabel) {
     // Pass all 15 check names.  check-12 is deliberately excluded from the
-    // harness (the codon table is only loaded in the normal run and no current
-    // corruption reaches it), so it receives an empty corruption list and is
-    // correctly flagged as inert.
+    // harness, so its legacy inert field records no mutation comparisons.
+    // It does not establish tested invariance of the charge-law calculation.
     const allCheckNames = Object.keys(CHECK_TITLES);
     const sensitivity = buildCheckSensitivity(allCheckNames, mutationSummaries);
     process.stdout.write(formatCheckSensitivityReport(sensitivity, CHECK_TITLES) + '\n');
@@ -311,7 +310,7 @@ async function runJsonReport(): Promise<void> {
   }
 
   const checkSensitivity = buildCheckSensitivity(
-    Object.keys(CHECK_TITLES),   // all 15; check-12 not in harness → inert
+    Object.keys(CHECK_TITLES),   // all 15; check-12's inert field means untested
     mutationSummariesForSensitivity,
   );
 

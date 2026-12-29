@@ -563,7 +563,7 @@
     },
     {
       "label": "corruption-5-excluded-origin",
-      "description": "Origin base forced to A, which Corollary 7 excludes as an admissible origin under the recoding dynamics.",
+      "description": "Origin restricted to A as an origin-selection control.  A is allowed in the corrected model, with join polarity; changes in selected output do not establish inadmissibility.",
       "changedChecks": [
         "check-4",
         "check-5",

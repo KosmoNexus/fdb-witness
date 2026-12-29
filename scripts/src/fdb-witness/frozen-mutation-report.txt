@@ -2239,7 +2239,7 @@ DIFF SUMMARY for corruption-4-position-excluded
 ────────────────────────────────────────────────────────────────────────
 Corruption: corruption-5-excluded-origin
 ────────────────────────────────────────────────────────────────────────
-Description: Origin base forced to A, which Corollary 7 excludes as an admissible origin under the recoding dynamics.
+Description: Origin restricted to A as an origin-selection control.  A is allowed in the corrected model, with join polarity; changes in selected output do not establish inadmissibility.
 
 
 ────────────────────────────────────────────────────────────────────────
@@ -2630,7 +2630,7 @@ D = {000, 011, 101, 110}
     {000, 001, 110, 111}
 
 DIFF SUMMARY for corruption-5-excluded-origin
-  Corruption: Origin base forced to A, which Corollary 7 excludes as an admissible origin under the recoding dynamics.
+  Corruption: Origin restricted to A as an origin-selection control.  A is allowed in the corrected model, with join polarity; changes in selected output do not establish inadmissibility.
 
   Changed checks  (4):
     check-4 — first differing line: 37
@@ -7146,7 +7146,7 @@ DIFF SUMMARY for corruption-13-diagonal-vector-altered
 ════════════════════════════════════════════════════════════════════════
 CHECK SENSITIVITY MATRIX  (transpose of the per-corruption diff table)
 For each check: which of the 13 corruptions moved its output.
-Empty list = inert under all current corruptions.
+Empty list = no recorded output changes; see coverage notes below.
 
   check-1     [C1, C2, C6, C7, C8]
   check-2     [C1, C2, C6, C7, C8]
@@ -7184,11 +7184,11 @@ INERT CHECKS (3) — no current corruption moves these:
     counts need not change the family or check-11's output.
 
   check-12 — Charge law
-    The charge-law check reads the external codon table and amino acid
-    charge assignments.  None of the 13 current corruptions targets the
-    codon table or the charge data.  To move this check: add a
-    corruption that alters a codon→amino-acid mapping or a charge sign
-    assignment in the table source.
+    Check 12 is omitted from mutation runs.  Its empty corruption list
+    and legacy inert field mean that no mutation comparisons were
+    recorded, not that invariance was tested.  Targeted coverage must
+    execute Check 12 with altered codon-to-amino-acid mappings or
+    charge assignments and compare the resulting charge-law output.
 
 NOTE on corruption-9-chemical-profile-bit:
   C9 corrupts effectiveBases() in fano.ts only — it does not alter the
